@@ -17,7 +17,7 @@ dotnet test tests/LinqExpressionsMapper.Samples.Tests/LinqExpressionsMapper.Samp
 - Prerequisite for running/testing: **Docker** (Testcontainers). CI uses the
   GitHub runner's Docker; checkout must use `submodules: recursive`.
 - Long-lived alternative to Testcontainers: `docker compose up -d`, then pass
-  `--connection-string="Host=localhost;Port=15432;..."`. Host port **15432**
+  `--connection-string="Host=localhost;Port=25432;..."`. Host port **25432**
   (not 5432) avoids clashing with other local PostgreSQL stacks — keep it.
 - `global.json` pins SDK 10.0.100 `rollForward: latestMajor`. The slnx
   includes the lib project, so building it builds all lib TFMs incl.

@@ -33,12 +33,12 @@ dotnet run --project samples/01-simple-select/Sample01.csproj
 
 Prefer a long-lived database (inspect the data afterwards, reuse across
 samples)? Use the compose service at the repo root, then pass its connection
-string. Host port **15432** is used instead of 5432 to avoid clashing with
+string. Host port **25432** is used instead of 5432 to avoid clashing with
 other local PostgreSQL stacks:
 
 ```bash
 docker compose up -d
-dotnet run --project samples/01-simple-select/Sample01.csproj -- --connection-string="Host=localhost;Port=15432;Database=school;Username=school;Password=school"
+dotnet run --project samples/01-simple-select/Sample01.csproj -- --connection-string="Host=localhost;Port=25432;Database=school;Username=school;Password=school"
 docker compose down        # add -v to drop the data volume
 ```
 
@@ -78,7 +78,7 @@ The library's own Fast-tier test suite (no Docker) lives in the
 ```text
 samples/NN-name/        one folder per sample (Program.cs + Data.cs + README.md)
 tests/                  Slow-tier sample tests (Testcontainers PostgreSQL fixture)
-docker-compose.yaml     optional long-lived PostgreSQL (host port 15432)
+docker-compose.yaml     optional long-lived PostgreSQL (host port 25432)
 LinqExpressionsMapper/  git submodule of the library (build order: lib first, then bump pointer here)
 LinqExpressionsMapper.Samples.slnx
 ```

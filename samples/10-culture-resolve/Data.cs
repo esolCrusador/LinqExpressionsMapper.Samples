@@ -144,7 +144,7 @@ public class SchoolContext : DbContext
 /// Runs a sample against PostgreSQL with zero required arguments:
 /// by default a disposable Testcontainers PostgreSQL instance is started
 /// (Docker required). Alternatively pass
-/// <c>--connection-string="Host=localhost;Port=15432;Database=school;Username=school;Password=school"</c>
+/// <c>--connection-string="Host=localhost;Port=25432;Database=school;Username=school;Password=school"</c>
 /// to use the repository's docker-compose service (or any PostgreSQL).
 /// </summary>
 public static class SchoolHost

@@ -22,7 +22,7 @@ Alternative — long-lived database from the repo's compose file:
 
 ```bash
 docker compose up -d
-dotnet run --project samples/01-simple-select/Sample01.csproj -- --connection-string="Host=localhost;Port=15432;Database=school;Username=school;Password=school"
+dotnet run --project samples/01-simple-select/Sample01.csproj -- --connection-string="Host=localhost;Port=25432;Database=school;Username=school;Password=school"
 ```
 
 ## Expected output
