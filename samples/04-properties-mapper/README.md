@@ -37,7 +37,7 @@ Sequence mapping (enrollments.Map().To<EnrollmentModel>()):
 | --- | --- |
 | `Program.cs` | Demo: loads enrollments with `Include`, maps one object and the whole sequence; contains `EnrollmentModel`/`EnrollmentModelMapper : IPropertiesMapper<Enrollment, EnrollmentModel>` |
 | `Data.cs` | Entities, EF Core `SchoolContext` (PostgreSQL, seeded), `SchoolHost` bootstrap |
-| `Sample04.csproj` | `net10.0` exe; references the lib via the submodule |
+| `Sample04.csproj` | `net10.0` exe; references the published `LinqExpressionsMapper` NuGet package |
 
 ## How it works
 

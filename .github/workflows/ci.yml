@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -13,25 +13,18 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout (with lib submodule)
+      - name: Checkout
         uses: actions/checkout@v4
-        with:
-          submodules: recursive
 
       - name: Setup .NET 10
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
 
-      - name: Setup .NET 11 (for the lib's net11.0 asset)
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: 11.0.x
-
       - name: Restore
         run: dotnet restore LinqExpressionsMapper.Samples.slnx
 
-      - name: Build (samples + tests + lib submodule)
+      - name: Build (samples + tests; lib comes from NuGet)
         run: dotnet build LinqExpressionsMapper.Samples.slnx -c Release --no-restore
 
       # Slow tier: Testcontainers PostgreSQL — ubuntu-latest ships Docker.

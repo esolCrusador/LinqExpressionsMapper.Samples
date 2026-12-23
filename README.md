@@ -13,12 +13,15 @@ once (`ISelectExpression<...>`), register it with `Mapper`, and reuse it via
 - Docker (samples run against a disposable Testcontainers PostgreSQL by
   default; tests use the same mechanism)
 
-## Clone (note the submodule)
+## Clone
 
-The library is referenced as a git submodule in `LinqExpressionsMapper/`:
+Samples consume the library as the published
+[NuGet package](https://www.nuget.org/packages/LinqExpressionsMapper)
+(pinned per sample in its `.csproj`, like any real consumer) — there is
+no submodule to initialize:
 
 ```bash
-git clone --recurse-submodules https://github.com/esolCrusador/LinqExpressionsMapper.Samples.git
+git clone https://github.com/esolCrusador/LinqExpressionsMapper.Samples.git
 ```
 
 ## Run a sample
@@ -81,7 +84,6 @@ The library's own Fast-tier test suite (no Docker) lives in the
 samples/NN-name/        one folder per sample (Program.cs + Data.cs + README.md)
 tests/                  Slow-tier sample tests (Testcontainers PostgreSQL fixture)
 docker-compose.yaml     optional long-lived PostgreSQL (host port 25432)
-LinqExpressionsMapper/  git submodule of the library (build order: lib first, then bump pointer here)
 LinqExpressionsMapper.Samples.slnx
 ```
 

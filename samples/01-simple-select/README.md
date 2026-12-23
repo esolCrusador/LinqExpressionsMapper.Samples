@@ -50,7 +50,7 @@ Via Mapper.Project().To<StudentModel>():
 | --- | --- |
 | `Program.cs` | Demo: same projection written by hand, then via `Mapper`+`Project().To<T>()`; contains `StudentModel` and `StudentModelMapper : ISelectExpression<Student, StudentModel>` |
 | `Data.cs` | Entities (`Student`, `Course`, `Enrollment`), EF Core `SchoolContext` (PostgreSQL, seeded), `SchoolHost` Testcontainers bootstrap |
-| `Sample01.csproj` | `net10.0` exe; EF Core + Npgsql + Testcontainers; references the lib project through the git submodule |
+| `Sample01.csproj` | `net10.0` exe; EF Core + Npgsql + Testcontainers; references the published `LinqExpressionsMapper` NuGet package |
 
 ## How it works
 

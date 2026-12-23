@@ -43,7 +43,7 @@ Enrollments (ISelectDynamicExpression<Enrollment, EnrollmentModel>):
 | --- | --- |
 | `Program.cs` | Demo + `AllMappers` container (student select with nested courses, course select, reverse properties mapper, dynamic enrollment select) |
 | `Data.cs` | Entities, EF Core `SchoolContext` (PostgreSQL, seeded), `SchoolHost` bootstrap |
-| `Sample05.csproj` | `net10.0` exe; references the lib via the submodule |
+| `Sample05.csproj` | `net10.0` exe; references the published `LinqExpressionsMapper` NuGet package |
 
 ## How it works
 

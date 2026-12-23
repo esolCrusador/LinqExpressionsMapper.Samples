@@ -65,7 +65,7 @@ omitted.)
 | --- | --- |
 | `Program.cs` | Demo: two `Merge()` syncs over tracked `Enrollment` entities (`IsChanged` + `Update`/`Create`/`Delete`), `SaveChanges`, re-read verification, and a `ZipMerge` positional demo |
 | `Data.cs` | Entities (`Student`, `Course`, `Enrollment`), EF Core `SchoolContext` (PostgreSQL, seeded), `SchoolHost` Testcontainers bootstrap |
-| `Sample12.csproj` | `net10.0` exe; EF Core + Npgsql + Testcontainers; references the lib project through the git submodule |
+| `Sample12.csproj` | `net10.0` exe; EF Core + Npgsql + Testcontainers; references the published `LinqExpressionsMapper` NuGet package |
 
 ## How it works
 

@@ -39,7 +39,7 @@ Courses with enrollments (composed expression):
 | --- | --- |
 | `Program.cs` | Demo: composes `enrollmentWithStudentsSelect` and `courseFullSelect` from parts, executes one `Select` |
 | `Data.cs` | Entities, EF Core `SchoolContext` (PostgreSQL, seeded), `SchoolHost` bootstrap |
-| `Sample08.csproj` | `net10.0` exe; references the lib via the submodule |
+| `Sample08.csproj` | `net10.0` exe; references the published `LinqExpressionsMapper` NuGet package |
 
 ## How it works
 

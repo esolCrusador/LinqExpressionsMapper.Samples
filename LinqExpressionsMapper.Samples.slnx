@@ -1,5 +1,4 @@
 <Solution>
-  <Project Path="LinqExpressionsMapper/src/LinqExpressionsMapper/LinqExpressionsMapper.csproj" />
   <Project Path="samples/01-simple-select/Sample01.csproj" />
   <Project Path="samples/02-select-using-mapper/Sample02.csproj" />
   <Project Path="samples/03-dynamic-select/Sample03.csproj" />

@@ -32,7 +32,7 @@ Factory invocations: 2
 | --- | --- |
 | `Program.cs` | Demo: registers a `DynamicStudentMapper`, projects twice with different `CurrentTime` values; contains `StudentModel`/`DynamicStudentMapper` |
 | `Data.cs` | Entities, EF Core `SchoolContext` (PostgreSQL, seeded), `SchoolHost` bootstrap |
-| `Sample03.csproj` | `net10.0` exe; references the lib via the submodule |
+| `Sample03.csproj` | `net10.0` exe; references the published `LinqExpressionsMapper` NuGet package |
 
 ## How it works
 

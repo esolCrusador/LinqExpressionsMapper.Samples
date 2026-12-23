@@ -41,7 +41,7 @@ and neither `"Meredith"` nor `"Alonso"` contains a lowercase `a`/`b`.
 | --- | --- |
 | `Program.cs` | Demo: `StudentFilter : IFilterExpression<Student>`, registered `StudentModelMapper`, filter + sort queries |
 | `Data.cs` | Entities, EF Core `SchoolContext` (PostgreSQL, seeded), `SchoolHost` bootstrap |
-| `Sample09.csproj` | `net10.0` exe; references the lib via the submodule |
+| `Sample09.csproj` | `net10.0` exe; references the published `LinqExpressionsMapper` NuGet package |
 
 ## How it works
 

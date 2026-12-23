@@ -10,10 +10,7 @@
   <ItemGroup>
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
     <PackageReference Include="Testcontainers.PostgreSql" Version="4.17.0" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\..\LinqExpressionsMapper\src\LinqExpressionsMapper\LinqExpressionsMapper.csproj" />
+    <PackageReference Include="LinqExpressionsMapper" Version="4.2.1" />
   </ItemGroup>
 
 </Project>

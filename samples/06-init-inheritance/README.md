@@ -35,7 +35,7 @@ Child projection (Course -> CourseModel via InheritInit):
 | --- | --- |
 | `Program.cs` | Demo + `CourseBaseModel` (self-selecting) and `CourseModel : CourseBaseModel` whose select is extended with `InheritInit` |
 | `Data.cs` | Entities, EF Core `SchoolContext` (PostgreSQL, seeded), `SchoolHost` bootstrap |
-| `Sample06.csproj` | `net10.0` exe; references the lib via the submodule |
+| `Sample06.csproj` | `net10.0` exe; references the published `LinqExpressionsMapper` NuGet package |
 
 ## How it works
 

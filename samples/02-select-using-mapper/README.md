@@ -40,7 +40,7 @@ Project().To<StudentModel>(p => p.Using<StudentModelMapper>()):
 | --- | --- |
 | `Program.cs` | Demo (`RunDemo`): `Mapper.Register` + `From().To().GetExpression()`, then `Project().To<T>(p => p.Using<TSelect>())`; contains `StudentModel`/`StudentModelMapper` |
 | `Data.cs` | Entities, EF Core `SchoolContext` (PostgreSQL, seeded), `SchoolHost` bootstrap |
-| `Sample02.csproj` | `net10.0` exe; references the lib via the submodule |
+| `Sample02.csproj` | `net10.0` exe; references the published `LinqExpressionsMapper` NuGet package |
 
 ## How it works
 

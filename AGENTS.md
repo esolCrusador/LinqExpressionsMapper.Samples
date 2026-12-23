@@ -1,28 +1,31 @@
 # AGENTS.md — LinqExpressionsMapper.Samples
 
 Runnable EF Core + PostgreSQL samples for the
-[LinqExpressionsMapper lib](https://github.com/esolCrusador/LinqExpressionsMapper),
-referenced as a **git submodule** (`LinqExpressionsMapper/`) via project
-reference — samples never consume the lib from NuGet.
+[LinqExpressionsMapper lib](https://github.com/esolCrusador/LinqExpressionsMapper).
+Samples consume the lib as the published **NuGet package**
+(`PackageReference LinqExpressionsMapper`, pinned per sample `.csproj`) —
+like any real consumer. There is no submodule anymore (removed when
+4.2.1 shipped); bump the pinned version after publishing a new lib
+release.
 
 ## Clone / build / run / test
 
 ```bash
-git clone --recurse-submodules https://github.com/esolCrusador/LinqExpressionsMapper.Samples.git
+git clone https://github.com/esolCrusador/LinqExpressionsMapper.Samples.git
 dotnet build LinqExpressionsMapper.Samples.slnx
 dotnet run --project samples/01-simple-select/Sample01.csproj        # no args: Testcontainers PostgreSQL + seed
 dotnet test tests/LinqExpressionsMapper.Samples.Tests/LinqExpressionsMapper.Samples.Tests.csproj --filter "Category=Slow"
 ```
 
 - Prerequisite for running/testing: **Docker** (Testcontainers). CI uses the
-  GitHub runner's Docker; checkout must use `submodules: recursive`.
+  GitHub runner's Docker; restore pulls the lib package from nuget.org.
 - Long-lived alternative to Testcontainers: `docker compose up -d`, then pass
   `--connection-string="Host=localhost;Port=25432;..."`. Host port **25432**
   (not 5432) avoids clashing with other local PostgreSQL stacks — keep it.
-- `global.json` pins SDK 10.0.100 `rollForward: latestMajor`. The slnx
-  includes the lib project, so building it builds all lib TFMs incl.
-  `net11.0` — a .NET 11 SDK must be present (CI installs 10.x + 11.x;
-  don't add `include-prerelease` to setup-dotnet v4 steps, it's unsupported).
+- `global.json` pins SDK 10.0.100 `rollForward: latestMajor`. Samples target
+  `net10.0` only and the lib comes from NuGet (msbuild picks its closest
+  TFM), so a .NET 10 SDK suffices — CI installs only 10.x (don't add
+  `include-prerelease` to setup-dotnet v4 steps, it's unsupported).
 - Tests are **Slow tier only** (`Category=Slow`, shared Postgres fixture,
   exact console-output assertions). The lib's Fast tier lives in the lib repo.
 
@@ -30,7 +33,8 @@ dotnet test tests/LinqExpressionsMapper.Samples.Tests/LinqExpressionsMapper.Samp
 
 1. Create `samples/NN-name/` with `SampleNN.csproj` (copy an existing one:
    `net10.0`, Npgsql EF provider `10.0.*`, Testcontainers.PostgreSql,
-   `ProjectReference` to `..\..\LinqExpressionsMapper\src\LinqExpressionsMapper\...`).
+   `PackageReference LinqExpressionsMapper` at the same pinned version as
+   the sibling samples).
 2. Copy `Data.cs` from a sibling sample (entities/context/`SchoolHost`),
    adjusting the namespace (`SampleNN`) and seed data only if the sample
    needs it. Each sample is deliberately self-contained — no shared code
@@ -49,10 +53,11 @@ dotnet test tests/LinqExpressionsMapper.Samples.Tests/LinqExpressionsMapper.Samp
 
 ## Hard-won lessons
 
-- **Submodule order:** lib changes land (commit + push) in the lib repo
-  first; only then `git submodule update --remote LinqExpressionsMapper`
-  here and commit the pointer bump. Samples CI checks out recursively, so a
-  stale pointer silently tests the old lib.
+- **NuGet order:** publish the lib first (tag → Trusted Publishing → listed
+  on nuget.org), then bump the pinned `LinqExpressionsMapper` version in the
+  sample csprojs here. Never commit a version that isn't published yet —
+  CI restore would fail. (Pre-4.2.1 this repo used a git submodule +
+  project reference; that scheme is retired.)
 - **Testcontainers 4.17 API:** use `new PostgreSqlBuilder("postgres:17-alpine")`
   — the parameterless ctor + `.WithImage(...)` is obsolete (CS0618).
 - **Npgsql DateTime trap:** `DateTime` maps to `timestamptz` by default and

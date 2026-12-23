@@ -38,7 +38,7 @@ titles in both lists.
 | --- | --- |
 | `Program.cs` | Demo + `CourseModel : ISelectExpression<Course, CourseModel, Culture>` |
 | `Data.cs` | Entities incl. `CourseRes` localized titles, EF Core `SchoolContext` (PostgreSQL, seeded), `SchoolHost` bootstrap |
-| `Sample10.csproj` | `net10.0` exe; references the lib via the submodule |
+| `Sample10.csproj` | `net10.0` exe; references the published `LinqExpressionsMapper` NuGet package |
 
 ## How it works
 

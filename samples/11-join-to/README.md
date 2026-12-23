@@ -69,7 +69,7 @@ JoinTo(...).FullOuterJoin — students and A-grade enrollments:
 | --- | --- |
 | `Program.cs` | Demo: `Join`, `LeftGroupJoin`, `LeftJoin` with the `hasRight` flag, and `FullOuterJoin` over students/enrollments loaded from PostgreSQL |
 | `Data.cs` | Entities (`Student`, `Course`, `Enrollment`), EF Core `SchoolContext` (PostgreSQL, seeded), `SchoolHost` Testcontainers bootstrap |
-| `Sample11.csproj` | `net10.0` exe; EF Core + Npgsql + Testcontainers; references the lib project through the git submodule |
+| `Sample11.csproj` | `net10.0` exe; EF Core + Npgsql + Testcontainers; references the published `LinqExpressionsMapper` NuGet package |
 
 ## How it works
 

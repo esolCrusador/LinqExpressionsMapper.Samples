@@ -34,7 +34,7 @@ Students with positively graded courses (Grade <= C):
 | --- | --- |
 | `Program.cs` | Demo + `StudentWithCoursesMapper` (base select extended with `AddMemberInit`) and self-selecting `CourseModel` |
 | `Data.cs` | Entities, EF Core `SchoolContext` (PostgreSQL, seeded), `SchoolHost` bootstrap |
-| `Sample07.csproj` | `net10.0` exe; references the lib via the submodule |
+| `Sample07.csproj` | `net10.0` exe; references the published `LinqExpressionsMapper` NuGet package |
 
 ## How it works
 
