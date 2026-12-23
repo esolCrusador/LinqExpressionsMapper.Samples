@@ -1,0 +1,75 @@
+# AGENTS.md — LinqExpressionsMapper.Samples
+
+Runnable EF Core + PostgreSQL samples for the
+[LinqExpressionsMapper lib](https://github.com/esolCrusador/LinqExpressionsMapper),
+referenced as a **git submodule** (`LinqExpressionsMapper/`) via project
+reference — samples never consume the lib from NuGet.
+
+## Clone / build / run / test
+
+```bash
+git clone --recurse-submodules https://github.com/esolCrusador/LinqExpressionsMapper.Samples.git
+dotnet build LinqExpressionsMapper.Samples.slnx
+dotnet run --project samples/01-simple-select/Sample01.csproj        # no args: Testcontainers PostgreSQL + seed
+dotnet test tests/LinqExpressionsMapper.Samples.Tests/LinqExpressionsMapper.Samples.Tests.csproj --filter "Category=Slow"
+```
+
+- Prerequisite for running/testing: **Docker** (Testcontainers). CI uses the
+  GitHub runner's Docker; checkout must use `submodules: recursive`.
+- Long-lived alternative to Testcontainers: `docker compose up -d`, then pass
+  `--connection-string="Host=localhost;Port=15432;..."`. Host port **15432**
+  (not 5432) avoids clashing with other local PostgreSQL stacks — keep it.
+- `global.json` pins SDK 10.0.100 `rollForward: latestMajor`. The slnx
+  includes the lib project, so building it builds all lib TFMs incl.
+  `net11.0` — a .NET 11 SDK must be present (CI installs 10.x + 11.x;
+  don't add `include-prerelease` to setup-dotnet v4 steps, it's unsupported).
+- Tests are **Slow tier only** (`Category=Slow`, shared Postgres fixture,
+  exact console-output assertions). The lib's Fast tier lives in the lib repo.
+
+## Adding a new sample
+
+1. Create `samples/NN-name/` with `SampleNN.csproj` (copy an existing one:
+   `net10.0`, Npgsql EF provider `10.0.*`, Testcontainers.PostgreSql,
+   `ProjectReference` to `..\..\LinqExpressionsMapper\src\LinqExpressionsMapper\...`).
+2. Copy `Data.cs` from a sibling sample (entities/context/`SchoolHost`),
+   adjusting the namespace (`SampleNN`) and seed data only if the sample
+   needs it. Each sample is deliberately self-contained — no shared code
+   project.
+3. `Program.cs`: classic `Program` class with
+   `public static Task<int> Main(string[] args) => SchoolHost.RunAsync(args, RunDemo);`
+   and `RunDemo(SchoolContext)` returning `IReadOnlyList<string>` lines.
+   Main must never block (`Console.ReadKey` was the old EF6 sample's sin).
+4. Run it with no args and capture the real output for `README.md`
+   (Rx format: teaches / run / expected output / file-role table /
+   how-it-works diagram / adapt-it / try-breaking-it).
+5. Add a `[Fact]` in `tests/.../SampleTests.cs` asserting those exact lines
+   (reset DB via fixture, then `SampleNN.SchoolContext.CreateSeeded(...)`).
+6. Add the project to `LinqExpressionsMapper.Samples.slnx` and a row to the
+   root README index.
+
+## Hard-won lessons
+
+- **Submodule order:** lib changes land (commit + push) in the lib repo
+  first; only then `git submodule update --remote LinqExpressionsMapper`
+  here and commit the pointer bump. Samples CI checks out recursively, so a
+  stale pointer silently tests the old lib.
+- **Testcontainers 4.17 API:** use `new PostgreSqlBuilder("postgres:17-alpine")`
+  — the parameterless ctor + `.WithImage(...)` is obsolete (CS0618).
+- **Npgsql DateTime trap:** `DateTime` maps to `timestamptz` by default and
+  rejects `Kind=Unspecified`. `EnrollmentDate` is mapped to
+  `timestamp without time zone` in `OnModelCreating` — keep that (or seed
+  UTC values) when adding date/time columns. Captured-variable parameters
+  inside projections should use `DateTimeKind.Utc` (see sample 03).
+- **Postgres `Contains` is case-sensitive** and enum comparisons translate
+  to ints — sample 09's expected output depends on both.
+- `Mapper` registrations are process-global; each sample registers its own
+  distinct model types, and the test collection runs sequentially
+  (`[Collection("Postgres")]`) against one shared container.
+- Old EF6/LocalDB stack (`packages.config`, `.mdf`, migrations) was retired
+  in 2025/26 renewal — don't resurrect it; git history has it.
+
+## Conventions
+
+- One folder per sample, numbered by teaching order; root README index must
+  stay accurate.
+- Author identity everywhere: **Boris Sotsky (esolCrusador)**, Apache-2.0.
