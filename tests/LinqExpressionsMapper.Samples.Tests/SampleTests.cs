@@ -237,4 +237,66 @@ public class SampleTests
             "  4041: Macroeconomics",
         });
     }
+
+    [Fact]
+    [Trait("Category", "Slow")]
+    public void Sample11_JoinTo()
+    {
+        _fixture.ResetDatabase();
+        using var context = Sample11.SchoolContext.CreateSeeded(_fixture.ConnectionString);
+
+        Sample11.Program.RunDemo(context).ShouldBe(new[]
+        {
+            "JoinTo(...).Join — students and their enrollments:",
+            "  Carson Alexander -> Chemistry",
+            "  Carson Alexander -> Microeconomics",
+            "  Meredith Alonso -> Chemistry",
+            "  Meredith Alonso -> Macroeconomics",
+            "  Arturo Anand -> Microeconomics",
+            "  Gytis Barzdukas -> Chemistry",
+            "  Gytis Barzdukas -> Macroeconomics",
+            "  Yan Li -> Chemistry",
+            "JoinTo(...).LeftGroupJoin — one row per student:",
+            "  Carson Alexander: [Chemistry, Microeconomics]",
+            "  Meredith Alonso: [Chemistry, Macroeconomics]",
+            "  Arturo Anand: [Microeconomics]",
+            "  Gytis Barzdukas: [Chemistry, Macroeconomics]",
+            "  Yan Li: [Chemistry]",
+            "JoinTo(...).LeftJoin(hasRight) — courses with an A-grade enrollment:",
+            "  Chemistry -> Carson Alexander",
+            "  Chemistry -> Gytis Barzdukas",
+            "  Microeconomics -> (no A-grade enrollments)",
+            "  Macroeconomics -> Gytis Barzdukas",
+            "JoinTo(...).FullOuterJoin — students and A-grade enrollments:",
+            "  Carson Alexander -> Chemistry",
+            "  Meredith Alonso -> (no A-grade enrollment)",
+            "  Arturo Anand -> (no A-grade enrollment)",
+            "  Gytis Barzdukas -> Chemistry",
+            "  Gytis Barzdukas -> Macroeconomics",
+            "  Yan Li -> (no A-grade enrollment)",
+        });
+    }
+
+    [Fact]
+    [Trait("Category", "Slow")]
+    public void Sample12_Merge()
+    {
+        _fixture.ResetDatabase();
+        using var context = Sample12.SchoolContext.CreateSeeded(_fixture.ConnectionString);
+
+        Sample12.Program.RunDemo(context).ShouldBe(new[]
+        {
+            "Merging desired enrollments for Carson Alexander:",
+            "  delete: Microeconomics grade B",
+            "Merging desired enrollments for Yan Li:",
+            "  update: Chemistry grade D -> B",
+            "  create: Microeconomics grade C",
+            "Carson Alexander now enrolled: Chemistry (A)",
+            "Yan Li now enrolled: Chemistry (B), Microeconomics (C)",
+            "ZipMerge — positional sync of assignment lists:",
+            "  unchanged: Essay",
+            "  unchanged: Lab",
+            "  create: Project",
+        });
+    }
 }

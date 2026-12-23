@@ -67,6 +67,18 @@ dotnet test tests/LinqExpressionsMapper.Samples.Tests/LinqExpressionsMapper.Samp
   (`[Collection("Postgres")]`) against one shared container.
 - Old EF6/LocalDB stack (`packages.config`, `.mdf`, migrations) was retired
   in 2025/26 renewal — don't resurrect it; git history has it.
+- **Seeded identity:** seed rows use explicit PKs, so the PostgreSQL identity
+  sequence is never advanced — inserting rows via EF without explicit keys
+  collides with seeded PKs (23505). Assign keys explicitly (sample 12 does
+  `Max(EnrollmentID) + 1`).
+- **JoinTo/Merge samples (11–12):** the lib features were ported from
+  `D:\Public\Wisk\Libraries\Common\Wisk.Common` (`Extensions/JoinBuilder.cs`,
+  `Extensions/MergeExecutor.cs`, `EnumerableExtensions.cs` join parts) into
+  the lib's `Extensions/` under the `System.Linq` namespace. Excluded on
+  purpose: `AggregateExpressions`, `Union` alias, `ByKeyComparer`,
+  executable `Invoke`, dictionary-rebinder refactor. Merge semantics pinned
+  by lib `MergeExecutorTests`: matched pairs fire all three update-family
+  callbacks (gated by `IsChanged`); sample 12 demonstrates the gating.
 
 ## Conventions
 

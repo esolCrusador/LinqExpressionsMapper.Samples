@@ -56,6 +56,8 @@ docker compose down        # add -v to drop the data volume
 | 08 | [expressions-combination](samples/08-expressions-combination) | building one big projection from parts, incl. enum-to-string expressions |
 | 09 | [filter-and-sort](samples/09-filter-and-sort) | `IFilterExpression.GetFilter()` segments + dynamic `Sort`/`ThenSort` paths |
 | 10 | [culture-resolve](samples/10-culture-resolve) | parameterized selects `WithParam(Culture.DE)` with in-SQL fallback |
+| 11 | [join-to](samples/11-join-to) | fluent `JoinTo` builder: `Join` / `LeftJoin` / `LeftGroupJoin` / `FullOuterJoin` over keyed sequences |
+| 12 | [merge](samples/12-merge) | `Merge()` collection sync (`Create`/`Update`/`Delete`, `IsChanged`, `ZipMerge`) applied to tracked EF entities |
 
 Each sample folder has its own README (what it teaches, expected output,
 file roles, adaptation guide, "try breaking it").
