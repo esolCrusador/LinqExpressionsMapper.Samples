@@ -1,0 +1,27 @@
+# PostgreSQL for running the samples against a long-lived database instead
+# of the default disposable Testcontainers instance:
+#
+#   docker compose up -d
+#   dotnet run --project samples/01-simple-select/Sample01.csproj -- --connection-string="Host=localhost;Port=15432;Database=school;Username=school;Password=school"
+#
+# Host port 15432 is used instead of 5432 to avoid clashing with other
+# local PostgreSQL stacks (e.g. other projects' compose files).
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: school
+      POSTGRES_USER: school
+      POSTGRES_PASSWORD: school
+    ports:
+      - "15432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U school -d school"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+    volumes:
+      - samples-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  samples-postgres-data:
