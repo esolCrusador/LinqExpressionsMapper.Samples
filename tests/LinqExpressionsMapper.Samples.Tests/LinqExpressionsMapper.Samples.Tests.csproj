@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>LinqExpressionsMapper.Samples.Tests</RootNamespace>
+    <AssemblyName>LinqExpressionsMapper.Samples.Tests</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <PackageReference Include="Shouldly" Version="4.3.0" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+    <PackageReference Include="Testcontainers.PostgreSql" Version="4.17.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\samples\01-simple-select\Sample01.csproj" />
+    <ProjectReference Include="..\..\samples\02-select-using-mapper\Sample02.csproj" />
+    <ProjectReference Include="..\..\samples\03-dynamic-select\Sample03.csproj" />
+    <ProjectReference Include="..\..\samples\04-properties-mapper\Sample04.csproj" />
+    <ProjectReference Include="..\..\samples\05-register-all\Sample05.csproj" />
+    <ProjectReference Include="..\..\samples\06-init-inheritance\Sample06.csproj" />
+    <ProjectReference Include="..\..\samples\07-member-init\Sample07.csproj" />
+    <ProjectReference Include="..\..\samples\08-expressions-combination\Sample08.csproj" />
+    <ProjectReference Include="..\..\samples\09-filter-and-sort\Sample09.csproj" />
+    <ProjectReference Include="..\..\samples\10-culture-resolve\Sample10.csproj" />
+  </ItemGroup>
+
+</Project>

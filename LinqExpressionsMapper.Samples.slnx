@@ -1,0 +1,14 @@
+<Solution>
+  <Project Path="LinqExpressionsMapper/src/LinqExpressionsMapper/LinqExpressionsMapper.csproj" />
+  <Project Path="samples/01-simple-select/Sample01.csproj" />
+  <Project Path="samples/02-select-using-mapper/Sample02.csproj" />
+  <Project Path="samples/03-dynamic-select/Sample03.csproj" />
+  <Project Path="samples/04-properties-mapper/Sample04.csproj" />
+  <Project Path="samples/05-register-all/Sample05.csproj" />
+  <Project Path="samples/06-init-inheritance/Sample06.csproj" />
+  <Project Path="samples/07-member-init/Sample07.csproj" />
+  <Project Path="samples/08-expressions-combination/Sample08.csproj" />
+  <Project Path="samples/09-filter-and-sort/Sample09.csproj" />
+  <Project Path="samples/10-culture-resolve/Sample10.csproj" />
+  <Project Path="tests/LinqExpressionsMapper.Samples.Tests/LinqExpressionsMapper.Samples.Tests.csproj" />
+</Solution>

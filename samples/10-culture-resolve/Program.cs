@@ -46,7 +46,7 @@ public static class Program
             {
                 CourseId = course.CourseID,
                 CourseName = (course.CourseRes.FirstOrDefault(r => r.Culture == cultureId)
-                              ?? course.CourseRes.FirstOrDefault(r => r.Culture == Culture.Default))
+                              ?? course.CourseRes.FirstOrDefault(r => r.Culture == Culture.Default))!
                     .Title,
             };
     }

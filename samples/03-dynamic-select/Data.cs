@@ -136,8 +136,7 @@ public static class SchoolHost
         {
             if (connectionString is null)
             {
-                container = new PostgreSqlBuilder()
-                    .WithImage("postgres:17-alpine")
+                container = new PostgreSqlBuilder("postgres:17-alpine")
                     .WithDatabase("school")
                     .WithUsername("school")
                     .WithPassword("school")
