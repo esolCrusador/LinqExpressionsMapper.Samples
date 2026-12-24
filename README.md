@@ -61,9 +61,14 @@ docker compose down        # add -v to drop the data volume
 | 10 | [culture-resolve](samples/10-culture-resolve) | parameterized selects `WithParam(Culture.DE)` with in-SQL fallback |
 | 11 | [join-to](samples/11-join-to) | fluent `JoinTo` builder: `Join` / `LeftJoin` / `LeftGroupJoin` / `FullOuterJoin` over keyed sequences |
 | 12 | [merge](samples/12-merge) | `Merge()` collection sync (`Create`/`Update`/`Delete`, `IsChanged`, `ZipMerge`) applied to tracked EF entities |
+| 13 | [bykey-comparer](samples/13-bykey-comparer) | ordering by a derived key with `ByKeyComparer.For<T>().Key(...)` |
+| 14 | [aggregate-expressions](samples/14-aggregate-expressions) | folding per-course predicates with `AggregateExpressions((a, b) => a \|\| b)` into one EF query |
+| 15 | [async-enumerable](samples/15-async-enumerable) | streaming EF results with `Prefetch`/`SelectAsync`/`Batch` and throttled parallel execution |
 
-Each sample folder has its own README (what it teaches, expected output,
-file roles, adaptation guide, "try breaking it").
+Each sample folder is self-explanatory: open the folder linked above to find
+that feature's working example (`Program.cs`, runnable with `dotnet run`)
+and its own README (what it teaches, expected output, file roles,
+adaptation guide, "try breaking it").
 
 ## Tests
 

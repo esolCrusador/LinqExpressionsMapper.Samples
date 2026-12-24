@@ -11,5 +11,8 @@
   <Project Path="samples/10-culture-resolve/Sample10.csproj" />
   <Project Path="samples/11-join-to/Sample11.csproj" />
   <Project Path="samples/12-merge/Sample12.csproj" />
+  <Project Path="samples/13-bykey-comparer/Sample13.csproj" />
+  <Project Path="samples/14-aggregate-expressions/Sample14.csproj" />
+  <Project Path="samples/15-async-enumerable/Sample15.csproj" />
   <Project Path="tests/LinqExpressionsMapper.Samples.Tests/LinqExpressionsMapper.Samples.Tests.csproj" />
 </Solution>

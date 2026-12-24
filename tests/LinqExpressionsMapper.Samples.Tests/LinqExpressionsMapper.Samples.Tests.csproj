@@ -30,6 +30,9 @@
     <ProjectReference Include="..\..\samples\10-culture-resolve\Sample10.csproj" />
     <ProjectReference Include="..\..\samples\11-join-to\Sample11.csproj" />
     <ProjectReference Include="..\..\samples\12-merge\Sample12.csproj" />
+    <ProjectReference Include="..\..\samples\13-bykey-comparer\Sample13.csproj" />
+    <ProjectReference Include="..\..\samples\14-aggregate-expressions\Sample14.csproj" />
+    <ProjectReference Include="..\..\samples\15-async-enumerable\Sample15.csproj" />
   </ItemGroup>
 
 </Project>

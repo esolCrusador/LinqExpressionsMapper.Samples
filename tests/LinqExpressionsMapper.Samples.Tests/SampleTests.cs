@@ -299,4 +299,80 @@ public class SampleTests
             "  create: Project",
         });
     }
+
+    [Fact]
+    [Trait("Category", "Slow")]
+    public void Sample13_ByKeyComparer()
+    {
+        _fixture.ResetDatabase();
+        using var context = Sample13.SchoolContext.CreateSeeded(_fixture.ConnectionString);
+
+        Sample13.Program.RunDemo(context).ShouldBe(new[]
+        {
+            "OrderBy(..., ByKeyComparer.For<Student>().Key(s => s.LastName)):",
+            "  Alexander, Carson",
+            "  Alonso, Meredith",
+            "  Anand, Arturo",
+            "  Barzdukas, Gytis",
+            "  Li, Yan",
+            "OrderBy(..., ByKeyComparer.For<Student>().Key(s => s.EnrollmentDate)):",
+            "  2010-09-01: Carson Alexander",
+            "  2012-09-01: Meredith Alonso",
+            "  2012-09-01: Gytis Barzdukas",
+            "  2012-09-01: Yan Li",
+            "  2013-09-01: Arturo Anand",
+            "OrderByDescending(..., ByKeyComparer.For<Course>().Key(c => c.Credits)):",
+            "  Macroeconomics (4 credits)",
+            "  Chemistry (3 credits)",
+            "  Microeconomics (3 credits)",
+        });
+    }
+
+    [Fact]
+    [Trait("Category", "Slow")]
+    public void Sample14_AggregateExpressions()
+    {
+        _fixture.ResetDatabase();
+        using var context = Sample14.SchoolContext.CreateSeeded(_fixture.ConnectionString);
+
+        Sample14.Program.RunDemo(context).ShouldBe(new[]
+        {
+            "AggregateExpressions((a, b) => a || b) over course predicates:",
+            "  Carson Alexander: Chemistry (A)",
+            "  Carson Alexander: Microeconomics (B)",
+            "  Meredith Alonso: Chemistry (B)",
+            "  Arturo Anand: Microeconomics (C)",
+            "  Gytis Barzdukas: Chemistry (A)",
+            "  Yan Li: Chemistry (D)",
+            "AggregateExpressions((a, b) => a && b, ...) — grade A in Chemistry:",
+            "  Carson Alexander: Chemistry (A)",
+            "  Gytis Barzdukas: Chemistry (A)",
+        });
+    }
+
+    [Fact]
+    [Trait("Category", "Slow")]
+    public void Sample15_AsyncEnumerable()
+    {
+        _fixture.ResetDatabase();
+        using var context = Sample15.SchoolContext.CreateSeeded(_fixture.ConnectionString);
+
+        Sample15.Program.RunDemo(context).ShouldBe(new[]
+        {
+            "AsAsyncEnumerable().Prefetch(2).SelectAsync(...) — students:",
+            "  Alexander, Carson",
+            "  Alonso, Meredith",
+            "  Anand, Arturo",
+            "  Barzdukas, Gytis",
+            "  Li, Yan",
+            "AsAsyncEnumerable().Batch(3) — enrollment batches:",
+            "  Batch 1: 3 enrollments",
+            "  Batch 2: 3 enrollments",
+            "  Batch 3: 2 enrollments",
+            "Parallel(...).Execute(...) — courses enriched in parallel:",
+            "  Chemistry (3 credits)",
+            "  Macroeconomics (4 credits)",
+            "  Microeconomics (3 credits)",
+        });
+    }
 }
